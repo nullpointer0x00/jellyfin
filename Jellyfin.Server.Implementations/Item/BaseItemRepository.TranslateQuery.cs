@@ -606,6 +606,22 @@ public sealed partial class BaseItemRepository
                             || (inProgress.Where(su => su.ItemId == s.Id).Max(su => su.LastPlayedDate)
                                     == inProgress.Where(eu => eu.ItemId == e.Id).Max(eu => eu.LastPlayedDate)
                                 && s.Id.CompareTo(e.Id) < 0)));
+
+                if (filter.CollapseResumableBySeries)
+                {
+                    baseQuery = baseQuery.Where(e => e.IsFolder
+                        || e.SeriesPresentationUniqueKey == null
+                        || !context.BaseItems
+                            .Where(s => s.Id != e.Id
+                                && inProgressIds.Contains(s.Id)
+                                && s.SeriesPresentationUniqueKey == e.SeriesPresentationUniqueKey)
+                            .Any(s =>
+                                inProgress.Where(su => su.ItemId == s.Id).Max(su => su.LastPlayedDate)
+                                    > inProgress.Where(eu => eu.ItemId == e.Id).Max(eu => eu.LastPlayedDate)
+                                || (inProgress.Where(su => su.ItemId == s.Id).Max(su => su.LastPlayedDate)
+                                        == inProgress.Where(eu => eu.ItemId == e.Id).Max(eu => eu.LastPlayedDate)
+                                    && s.Id.CompareTo(e.Id) < 0)));
+                }
             }
             else
             {

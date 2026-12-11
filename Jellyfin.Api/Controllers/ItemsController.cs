@@ -916,6 +916,7 @@ public class ItemsController : BaseJellyfinApiController
     /// <param name="enableTotalRecordCount">Optional. Enable the total record count.</param>
     /// <param name="enableImages">Optional. Include image information in output.</param>
     /// <param name="excludeActiveSessions">Optional. Whether to exclude the currently active sessions.</param>
+    /// <param name="groupBySeries">Optional. Whether to return only the most recently played episode of each series.</param>
     /// <response code="200">Items returned.</response>
     /// <returns>A <see cref="QueryResult{BaseItemDto}"/> with the items that are resumable.</returns>
     [HttpGet("UserItems/Resume")]
@@ -935,7 +936,8 @@ public class ItemsController : BaseJellyfinApiController
         [FromQuery, ModelBinder(typeof(CommaDelimitedCollectionModelBinder))] BaseItemKind[] includeItemTypes,
         [FromQuery] bool enableTotalRecordCount = true,
         [FromQuery] bool? enableImages = true,
-        [FromQuery] bool excludeActiveSessions = false)
+        [FromQuery] bool excludeActiveSessions = false,
+        [FromQuery] bool groupBySeries = false)
     {
         var requestUserId = RequestHelpers.GetUserId(User, userId);
         var user = _userManager.GetUserById(requestUserId);
@@ -993,7 +995,8 @@ public class ItemsController : BaseJellyfinApiController
             IncludeItemTypes = includeItemTypes,
             ExcludeItemTypes = excludeItemTypes,
             SearchTerm = searchTerm,
-            ExcludeItemIds = excludeItemIds
+            ExcludeItemIds = excludeItemIds,
+            CollapseResumableBySeries = groupBySeries
         });
 
         var returnItems = _dtoService.GetBaseItemDtos(itemsResult.Items, dtoOptions, user);

@@ -402,6 +402,11 @@ namespace MediaBrowser.Controller.Entities
 
         public bool GroupBySeriesPresentationUniqueKey { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether resumable episodes are collapsed to the most recently played one per series.
+        /// </summary>
+        public bool CollapseResumableBySeries { get; set; }
+
         public bool EnableTotalRecordCount { get; set; }
 
         public bool ForceDirect { get; set; }
