@@ -937,7 +937,7 @@ public class ItemsController : BaseJellyfinApiController
         [FromQuery] bool enableTotalRecordCount = true,
         [FromQuery] bool? enableImages = true,
         [FromQuery] bool excludeActiveSessions = false,
-        [FromQuery] bool groupBySeries = false)
+        [FromQuery] bool groupBySeries = true)
     {
         var requestUserId = RequestHelpers.GetUserId(User, userId);
         var user = _userManager.GetUserById(requestUserId);
